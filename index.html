@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maafkan Aku, Sayang</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffdce8, #fff0f5, #f3e8ff);
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      padding: 40px 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .heart {
+      font-size: 52px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      color: #f43f78;
+      font-size: 2.3rem;
+      margin-bottom: 14px;
+    }
+
+    .desc {
+      color: #444;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .message {
+      margin-top: 18px;
+      min-height: 30px;
+      color: #ec4899;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .button-area {
+      margin-top: 30px;
+      height: 240px;
+      position: relative;
+      border-radius: 22px;
+      background: #fff1f6;
+      border: 1px solid #ffd6e7;
+      overflow: hidden;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 14px 22px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: absolute;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #yesBtn {
+      left: 28%;
+      top: 70%;
+      transform: translate(-50%, -50%);
+      background: #f43f78;
+      color: white;
+      box-shadow: 0 10px 24px rgba(244, 63, 120, 0.28);
+    }
+
+    #noBtn {
+      left: 68%;
+      top: 70%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: #f43f78;
+      border: 1px solid #f9a8d4;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .success {
+      display: none;
+      margin-top: 28px;
+      background: linear-gradient(135deg, #ffe4ef, #ffeef8);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .success h2 {
+      color: #f43f78;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    .success p {
+      color: #444;
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      font-size: 22px;
+      animation: floatUp 2.8s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.8);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x)), -280px) scale(1.3);
+      }
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .desc {
+        font-size: 1rem;
+      }
+
+      .button-area {
+        height: 280px;
+      }
+
+      button {
+        font-size: 0.95rem;
+        padding: 12px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="heart">💖</div>
+    <h1>Maafkan Aku, Sayang</h1>
+    <p class="desc">
+      Saya tahu saya ada buat awak kecil hati. Saya betul-betul menyesal,
+      dan saya cuma mau awak tahu yang awak sangat penting dalam hidup saya.
+    </p>
+
+    <div class="message" id="message">Awak jangan merajuk lama-lama ya 🥺</div>
+
+    <div class="button-area" id="buttonArea">
+      <button id="yesBtn">Maafkan Aku</button>
+      <button id="noBtn">Tidak Maafkan</button>
+    </div>
+
+    <div class="success" id="successBox">
+      <h2>I Love You 💘</h2>
+      <p>
+        Terima kasih sebab maafkan saya. Saya hargai awak sangat-sangat,
+        dan saya janji akan jaga hati awak lebih baik lepas ani.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const buttonArea = document.getElementById('buttonArea');
+    const message = document.getElementById('message');
+    const successBox = document.getElementById('successBox');
+    const card = document.getElementById('card');
+
+    const messages = [
+      'Saya betul-betul minta maaf 😔',
+      'Bagi saya satu peluang lagi, boleh? 🌷',
+      'Awak special sangat untuk saya 💕',
+      'Saya janji mau jadi lebih baik ❤️',
+      'Jangan lama-lama marah saya bah 🥺'
+    ];
+
+    let index = 0;
+
+    function moveNoButton() {
+      const areaWidth = buttonArea.clientWidth;
+      const areaHeight = buttonArea.clientHeight;
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = areaWidth - btnWidth;
+      const maxY = areaHeight - btnHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+      noBtn.style.transform = 'none';
+
+      message.textContent = messages[index];
+      index = (index + 1) % messages.length;
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      buttonArea.style.display = 'none';
+      successBox.style.display = 'block';
+      message.textContent = 'Yeay, terima kasih sebab maafkan saya 💖';
+
+      for (let i = 0; i < 14; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = '💖';
+        heart.style.left = '50%';
+        heart.style.setProperty('--x', `${(Math.random() - 0.5) * 220}px`);
+        heart.style.animationDelay = `${i * 0.08}s`;
+        card.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 3200);
+      }
+    });
+  </script>
+</body>
+</html>
